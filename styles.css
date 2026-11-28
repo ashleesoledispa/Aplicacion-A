@@ -1,0 +1,101 @@
+:root {
+  --red: #a6192e;
+  --red-dark: #7d1222;
+  --bg: #f6f4f2;
+  --card: #ffffff;
+  --text: #222;
+  --muted: #777;
+  --border: #e2dedb;
+  --green: #2e7d32;
+  --amber: #b26a00;
+  --blue: #1565c0;
+}
+* { box-sizing: border-box; }
+body {
+  margin: 0; font-family: system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+  background: var(--bg); color: var(--text); min-height: 100vh; display: flex; flex-direction: column;
+}
+.hidden { display: none !important; }
+.muted { color: var(--muted); }
+.container { max-width: 1100px; margin: 0 auto; padding: 24px 16px; width: 100%; flex: 1; }
+h1, h2, h3 { margin: 0 0 12px; }
+h2 { color: var(--red); }
+
+/* Login */
+.login-wrap { flex: 1; display: flex; align-items: center; justify-content: center; padding: 24px; }
+.login-card { width: 100%; max-width: 380px; display: flex; flex-direction: column; gap: 12px; }
+.login-card h1 { color: var(--red); text-align: center; }
+.login-card .muted { text-align: center; margin-top: -8px; }
+.demo { font-size: 13px; color: var(--muted); }
+.msg { min-height: 18px; margin: 0; font-size: 14px; color: var(--red); text-align: center; }
+
+/* Topbar */
+.topbar {
+  background: var(--red); color: #fff; display: flex; align-items: center; gap: 16px;
+  padding: 10px 20px; flex-wrap: wrap;
+}
+.brand { font-weight: 700; font-size: 18px; }
+#nav { display: flex; gap: 6px; flex: 1; flex-wrap: wrap; }
+#nav button {
+  background: transparent; color: #fff; border: 1px solid transparent; padding: 7px 12px;
+  border-radius: 6px; cursor: pointer; font-size: 14px;
+}
+#nav button.active, #nav button:hover { background: rgba(255,255,255,.18); }
+.session { display: flex; align-items: center; gap: 10px; font-size: 14px; }
+
+/* Cards & forms */
+.card { background: var(--card); border: 1px solid var(--border); border-radius: 10px; padding: 20px; }
+.section { margin-bottom: 20px; }
+label { display: flex; flex-direction: column; gap: 4px; font-size: 14px; font-weight: 600; }
+input, select {
+  padding: 9px 10px; border: 1px solid var(--border); border-radius: 6px; font-size: 14px; font-weight: 400;
+}
+input:focus, select:focus { outline: 2px solid var(--red); border-color: transparent; }
+.form-row { display: flex; gap: 10px; flex-wrap: wrap; align-items: flex-end; }
+.form-row label { flex: 1; min-width: 140px; }
+.btn {
+  padding: 9px 14px; border-radius: 6px; border: 1px solid var(--border); background: #fff;
+  cursor: pointer; font-size: 14px;
+}
+.btn:hover { background: #f1eeec; }
+.btn.primary { background: var(--red); color: #fff; border-color: var(--red); }
+.btn.primary:hover { background: var(--red-dark); }
+.btn.small { padding: 5px 10px; font-size: 13px; }
+.btn.danger { color: var(--red); border-color: var(--red); }
+
+/* Stats */
+.stats { display: grid; grid-template-columns: repeat(auto-fit, minmax(160px, 1fr)); gap: 12px; margin-bottom: 20px; }
+.stat { background: var(--card); border: 1px solid var(--border); border-radius: 10px; padding: 14px; }
+.stat .n { font-size: 26px; font-weight: 700; color: var(--red); }
+.stat .l { font-size: 13px; color: var(--muted); }
+
+/* Mesas */
+.grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(180px, 1fr)); gap: 12px; }
+.mesa { background: var(--card); border: 2px solid var(--border); border-radius: 10px; padding: 14px; display: flex; flex-direction: column; gap: 8px; }
+.mesa h3 { margin: 0; }
+.mesa.libre { border-color: var(--green); }
+.mesa.ocupada { border-color: var(--red); }
+.mesa.reservada { border-color: var(--blue); }
+
+/* Badges */
+.badge { display: inline-block; padding: 3px 9px; border-radius: 999px; font-size: 12px; font-weight: 600; color: #fff; }
+.b-libre, .b-listo, .b-entregado, .b-disponible { background: var(--green); }
+.b-ocupada, .b-pendiente, .b-agotado { background: var(--red); }
+.b-reservada { background: var(--blue); }
+.b-en-preparacion { background: var(--amber); }
+
+/* Tables */
+table { width: 100%; border-collapse: collapse; background: var(--card); }
+th, td { padding: 10px; border-bottom: 1px solid var(--border); text-align: left; font-size: 14px; vertical-align: top; }
+th { background: #faf7f6; color: var(--muted); font-weight: 600; }
+.actions { display: flex; gap: 6px; flex-wrap: wrap; }
+.items-list { margin: 8px 0; padding-left: 18px; }
+.total { font-weight: 700; font-size: 16px; }
+
+.footer { text-align: center; font-size: 12px; color: var(--muted); padding: 16px; }
+
+@media (max-width: 640px) {
+  .topbar { padding: 10px; }
+  th, td { padding: 8px 6px; font-size: 13px; }
+}
+.mesa .badge { align-self: flex-start; }

@@ -1,0 +1,48 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self'; img-src 'self' data:; object-src 'none'; base-uri 'self'; form-action 'self'">
+  <title>RestoAdmin · Gestión de Restaurante</title>
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 100 100%22%3E%3Ctext y=%22.9em%22 font-size=%2290%22%3E🍽️%3C/text%3E%3C/svg%3E">
+  <link rel="stylesheet" href="styles.css">
+  <script src="app.js" defer></script>
+</head>
+<body>
+  <!-- Login -->
+  <section id="login-view" class="login-wrap">
+    <form id="login-form" class="card login-card" autocomplete="off">
+      <h1>🍽️ RestoAdmin</h1>
+      <p class="muted">Sistema de Gestión de Restaurante</p>
+      <label>Usuario
+        <input id="login-user" type="text" maxlength="30" required>
+      </label>
+      <label>Contraseña
+        <input id="login-pass" type="password" maxlength="64" required>
+      </label>
+      <button type="submit" class="btn primary">Ingresar</button>
+      <p id="login-msg" class="msg"></p>
+      <details class="demo">
+        <summary>Usuarios de prueba</summary>
+        <p>admin / Admin123! · mesero / Mesero123! · cocina / Cocina123!</p>
+      </details>
+    </form>
+  </section>
+
+  <!-- App -->
+  <section id="app-view" class="hidden">
+    <header class="topbar">
+      <div class="brand">🍽️ RestoAdmin</div>
+      <nav id="nav"></nav>
+      <div class="session">
+        <span id="session-info"></span>
+        <button id="logout" class="btn small">Salir</button>
+      </div>
+    </header>
+    <main id="main" class="container"></main>
+  </section>
+
+  <footer class="footer">RestoAdmin · Sistema A · Desarrollo de Software Seguro · UDLA</footer>
+</body>
+</html>
